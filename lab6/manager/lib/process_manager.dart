@@ -48,6 +48,7 @@ class ProcessManager {
     void Function(String) log,
   ) async {
     if (await isRunning(port, objectName)) {
+      await sendCommand(port, {'command': 'arrange'});
       log('$objectName вже запущено');
       return;
     }

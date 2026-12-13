@@ -1,3 +1,5 @@
+import 'package:window_manager/window_manager.dart';
+
 import 'window_layout.dart';
 
 import 'dart:async';
@@ -156,6 +158,11 @@ class _Object3WindowState extends State<Object3Window> {
         } finally {
           _busy = false;
         }
+
+      case 'arrange':
+        await WindowLayout.arrange(WindowRole.object3);
+        await windowManager.show();
+        return {'ok': true};
 
       case 'shutdown':
         Timer(const Duration(milliseconds: 500), () => exit(0));

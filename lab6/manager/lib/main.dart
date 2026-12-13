@@ -237,6 +237,8 @@ class _ManagerWindowState extends State<ManagerWindow> with WindowListener {
         _addMessage,
       );
 
+      await windowManager.focus();
+
       _addMessage('Lab6 -> Object2: generate');
 
       await _processManager.sendCommand(ProcessManager.object2Port, {
